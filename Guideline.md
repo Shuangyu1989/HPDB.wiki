@@ -1,62 +1,21 @@
-## 一、配置
+# 一、setup
 
-*iOS默认使用非加密数据库, Android必须指定一个数据库*
++ iOS will use build-in plain db if no has been set
++ Android must set a db
 
-**示例 :**
+**Demo**
 
-***iOS :***
-
-一、创建预定义的表结构
 ```
-@objc(XSYOfflineOperation)
-class XSYOfflineOperation: NSObject, IHPDBTableDesc {
-  
-  static var tableName: String = "XSYOfflineOperation"
-  static var tableSchema: Array<HPDBColumnDesc> = [
-    HPDBColumnDesc(name: "opType", type: .text, nullable: false),
-    HPDBColumnDesc(name: "tryTime", type: .integer, defaultVal: 3),
-    HPDBColumnDesc(name: "status", type: .integer, defaultVal: 0),
-    HPDBColumnDesc(name: "id", type: .text, nullable: false),
-    HPDBColumnDesc(name: "createTime", type: .integer, nullable: false), // time interval
-    HPDBColumnDesc(name: "barrier", type: .integer, defaultVal: 0),
-    HPDBColumnDesc(name: "dependency", type: .text),  // another operation's id val
-    HPDBColumnDesc(name: "boData", type: .text),
-    HPDBColumnDesc(name: "boType", type: .text),
-    HPDBColumnDesc(name: "rnWho", type: .text),  // breeze fwk specified clm
-    HPDBColumnDesc(name: "rnWhich", type: .text) // breeze fwk specified clm
-  ]
-}
-```
-二、配置自定义加密数据库并初始化预定义的XSYOfflineOperation表
-```
+/***** iOS *****/
+// set encrypted db
 private let _db = try! HPDB(encryptionKey: "123456789")
 HPDBContext.default.db = _db
 
-...
-
-XSYOfflineOperation.tableName.db_createTable(with: XSYOfflineOperation.tableSchema)
+/***** Android *****/
+HPDBContext.db = HPDBAdapter(MainApplication.context!!, encryptionKey = "123456789")
 ```
 
-三、根据bo schema并动态生成表
-```
-...
-// db_name: bo name
-// db_fields: schema信息解析成的Array<HPDBColumnDesc>
-db_name.db_createTable(with: db_fields)
-...
-
-```
-
-***Android :***
-
-一、初始化DB(required)
-```
- HPDBContext.db = HPDBAdapter(MainApplication.context!!, encryptionKey = "123456789")
-```
-
-其他和iOS一致
-
-## 二、API(iOS、Android完全一致)
+# 二、API(iOS、Android almost the same!!!)
 
 + 参数此处不做描述, IDE中会自动补全
 + 每个API都有多种变种, 会根据传入的参数不同自行判定
