@@ -5,7 +5,7 @@
     + Defines Module: YES
     + Always Embed Swift Standard Libraries: YES
     + Install Objective-C Compatibility Header: YES
-### 二、import offline related frameworks
+### 二、import framework
 
 + 将HPDB.framework拖入target -> General -> Embedded Binaries中
 
@@ -32,7 +32,7 @@ dependencies {
 }
 ```
 
-### 二、import offline related aar
+### 二、import aar
 
 + 将HPDB.aar 添加到 project/app/libs目录下
 + 在project build gradle 中添加kotlin配置
